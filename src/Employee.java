@@ -1,22 +1,14 @@
-/**
- * Employee.java
- *
- * Model class representing an employee record.
- * Demonstrates ENCAPSULATION: all fields are private and only
- * accessible through getters/setters, with basic validation
- * baked into the setters so a bad object can never be constructed.
- */
 public class Employee {
 
-    private int empId;          // 0 for a new (not-yet-saved) employee
+    private int empId;          
     private String firstName;
     private String lastName;
     private String email;
     private String phone;
     private double salary;
     private int deptId;
-    private String deptName;    // convenience field filled in by joins, not stored directly
-    private String hireDate;    // stored as ISO string (yyyy-MM-dd) for simplicity
+    private String deptName;    
+    private String hireDate;   
 
     public Employee() {
     }
@@ -33,7 +25,7 @@ public class Employee {
         setHireDate(hireDate);
     }
 
-    // ----- Getters & Setters (with light validation) -----
+    // ----- Getters & Setters
 
     public int getEmpId() {
         return empId;

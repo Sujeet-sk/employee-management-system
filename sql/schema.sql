@@ -1,6 +1,3 @@
--- Employee Management System - Database Schema
--- Run this once in MySQL before starting the app.
-
 CREATE DATABASE IF NOT EXISTS employee_management;
 USE employee_management;
 
@@ -25,9 +22,9 @@ CREATE TABLE IF NOT EXISTS employee (
 
 -- Seed data so CRUD screens have something to show immediately
 INSERT INTO department (dept_name) VALUES
-    ('Engineering'), ('Human Resources'), ('Sales'), ('Finance');
+    ('Software'), ('Developer'), ('Embedded'), ('Cyber security');
 
 INSERT INTO employee (first_name, last_name, email, phone, salary, dept_id, hire_date) VALUES
-    ('Aarav', 'Sharma', 'aarav.sharma@example.com', '9876543210', 55000.00, 1, '2023-06-01'),
-    ('Priya', 'Verma',  'priya.verma@example.com',  '9876500011', 48000.00, 2, '2022-11-15'),
-    ('Rohan', 'Gupta',  'rohan.gupta@example.com',  '9876511122', 62000.00, 3, '2024-01-20');
+    ('Sujeet', 'Kumar',  'sujeet.kumar@example.com', '9876543210', 115000.00, 1, '2026-09-16'),
+    ('Pranav', 'Ranjan', 'pranav.rajan@example.com', '9876500011',  75000.00, 2, '2026-11-15'),
+    ('Rosh',   'Gupta',  'rosh.gupta@example.com',   '9876511122',  60000.00, 3, '2026-03-20');

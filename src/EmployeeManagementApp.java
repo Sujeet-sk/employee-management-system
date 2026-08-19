@@ -1,13 +1,7 @@
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * EmployeeManagementApp.java
- *
- * Entry point: a console-driven menu that exercises full CRUD through
- * EmployeeDAO. Kept deliberately simple (no framework) so every line
- * of control flow is easy to explain in an interview.
- */
+
 public class EmployeeManagementApp {
 
     private static final EmployeeDAO dao = new EmployeeDAO();
@@ -81,7 +75,6 @@ public class EmployeeManagementApp {
                 System.out.println("Failed to add employee.");
             }
         } catch (IllegalArgumentException validationError) {
-            // Thrown by Employee's setters (e.g. bad email format)
             System.out.println("Validation error: " + validationError.getMessage());
         }
     }
@@ -142,7 +135,7 @@ public class EmployeeManagementApp {
         employees.forEach(System.out::println);
     }
 
-    // ----- input helpers with basic validation loops -----
+   
 
     private static int readInt(String prompt) {
         while (true) {

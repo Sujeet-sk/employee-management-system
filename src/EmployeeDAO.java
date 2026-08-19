@@ -6,14 +6,7 @@ import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * EmployeeDAO.java
- *
- * Data Access Object: the ONLY class that talks to the database directly.
- * Keeping SQL isolated here means the rest of the app (menu / business logic)
- * never sees a JDBC type. Uses PreparedStatement everywhere to avoid SQL
- * injection, and try-with-resources so connections/statements always close.
- */
+
 public class EmployeeDAO {
 
     // ----- CREATE -----
@@ -43,6 +36,7 @@ public class EmployeeDAO {
         }
     }
 
+
     // ----- READ (all) -----
     public List<Employee> getAllEmployees() {
         List<Employee> employees = new ArrayList<>();
@@ -62,6 +56,7 @@ public class EmployeeDAO {
         }
         return employees;
     }
+
 
     // ----- READ (single, by id) -----
     public Employee getEmployeeById(int empId) {
@@ -83,6 +78,7 @@ public class EmployeeDAO {
         }
         return null;
     }
+
 
     // ----- UPDATE -----
     public boolean updateEmployee(Employee emp) {
@@ -109,6 +105,7 @@ public class EmployeeDAO {
         }
     }
 
+
     // ----- DELETE -----
     public boolean deleteEmployee(int empId) {
         String sql = "DELETE FROM employee WHERE emp_id = ?";
@@ -125,7 +122,8 @@ public class EmployeeDAO {
         }
     }
 
-    // ----- Extra: search by department (shows a non-trivial query) -----
+
+    // -----search by department--
     public List<Employee> getEmployeesByDept(int deptId) {
         List<Employee> employees = new ArrayList<>();
         String sql = "SELECT e.*, d.dept_name FROM employee e "

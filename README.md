@@ -1,6 +1,6 @@
 # Employee Management System
 
-A console-based Java application to manage employee records using JDBC and MySQL, built to demonstrate core OOP and database programming skills.
+A console-based Java application to manage employee records, using JDBC and MySQL with a clean layered architecture (model → DAO → UI).
 
 ## Tech Stack
 - Java (Core Java, OOP)
@@ -29,6 +29,8 @@ employee-management-system/
 
 ## How to Run
 
+**Prerequisites:** JDK 14 or later (uses text blocks and switch expressions) and a running MySQL server.
+
 1. **Create the database.** In MySQL:
    ```
    mysql -u root -p < sql/schema.sql
@@ -45,16 +47,6 @@ employee-management-system/
 4. **Compile and run** (from the `employee-management-system/` folder):
    ```
    javac -d bin src/*.java
-   java -cp "bin:path/to/mysql-connector-j-8.x.x.jar" EmployeeManagementApp
+   java -cp "bin;path\to\mysql-connector-j-8.x.x.jar" EmployeeManagementApp
    ```
-   On Windows, use `;` instead of `:` in the classpath.
-
-## Interview Talking Points (quick revision)
-
-- **Why JDBC and not an ORM?** Chose plain JDBC deliberately to show I understand what's happening under the hood — connection, PreparedStatement, ResultSet — before relying on abstractions like Hibernate/JPA.
-- **PreparedStatement everywhere** → prevents SQL injection and lets the driver handle type-safe parameter binding.
-- **try-with-resources** on every `Connection`/`Statement`/`ResultSet` → guarantees resources close even if an exception is thrown, avoiding connection leaks.
-- **DAO pattern**: `EmployeeDAO` is the only class touching SQL. If I switched databases or added a REST layer, only this class would change — the model and UI wouldn't need to know.
-- **Encapsulation in `Employee`**: setters validate before assigning, so an invalid object (bad email, negative salary) can never exist in memory — the *class itself* enforces its own invariants.
-- **Exception handling layers**: `SQLIntegrityConstraintViolationException` is caught separately from generic `SQLException` to give a specific, useful message on duplicate email (a UNIQUE constraint violation) instead of a generic DB error.
-- **Possible extensions to mention if asked "what would you add?"**: pagination for `getAllEmployees()`, a `Department` DAO for full department CRUD, unit tests with an in-memory H2 database, hashing/auth if this became multi-user.
+   On Mac/Linux, use `:` instead of `;` in the classpath.
