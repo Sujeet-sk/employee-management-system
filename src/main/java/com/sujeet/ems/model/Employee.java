@@ -1,21 +1,32 @@
+package com.sujeet.ems.model;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.Objects;
+import java.util.regex.Pattern;
+
+
 public class Employee {
 
-    private int empId;          
+    private static final Pattern EMAIL_PATTERN =
+            Pattern.compile("^[\\w.+-]+@[\\w-]+\\.[a-zA-Z]{2,}$");
+
+    private int empId;
     private String firstName;
     private String lastName;
     private String email;
     private String phone;
-    private double salary;
+    private BigDecimal salary;
     private int deptId;
-    private String deptName;    
-    private String hireDate;   
+    private String deptName;  
+    private LocalDate hireDate;
 
     public Employee() {
     }
 
     public Employee(int empId, String firstName, String lastName, String email,
-                     String phone, double salary, int deptId, String hireDate) {
-        setEmpId(empId);
+                    String phone, BigDecimal salary, int deptId, LocalDate hireDate) {
+        this.empId = empId;
         setFirstName(firstName);
         setLastName(lastName);
         setEmail(email);
@@ -24,8 +35,6 @@ public class Employee {
         setDeptId(deptId);
         setHireDate(hireDate);
     }
-
-    // ----- Getters & Setters
 
     public int getEmpId() {
         return empId;
@@ -62,10 +71,10 @@ public class Employee {
     }
 
     public void setEmail(String email) {
-        if (email == null || !email.matches("^[\\w.+-]+@[\\w-]+\\.[a-zA-Z]{2,}$")) {
+        if (email == null || !EMAIL_PATTERN.matcher(email).matches()) {
             throw new IllegalArgumentException("Invalid email format: " + email);
         }
-        this.email = email;
+        this.email = email.trim();
     }
 
     public String getPhone() {
@@ -73,16 +82,17 @@ public class Employee {
     }
 
     public void setPhone(String phone) {
-        this.phone = phone;
+        
+        this.phone = (phone == null || phone.isBlank()) ? null : phone.trim();
     }
 
-    public double getSalary() {
+    public BigDecimal getSalary() {
         return salary;
     }
 
-    public void setSalary(double salary) {
-        if (salary < 0) {
-            throw new IllegalArgumentException("Salary cannot be negative.");
+    public void setSalary(BigDecimal salary) {
+        if (salary == null || salary.signum() < 0) {
+            throw new IllegalArgumentException("Salary must be zero or positive.");
         }
         this.salary = salary;
     }
@@ -103,18 +113,36 @@ public class Employee {
         this.deptName = deptName;
     }
 
-    public String getHireDate() {
+    public LocalDate getHireDate() {
         return hireDate;
     }
 
-    public void setHireDate(String hireDate) {
+    public void setHireDate(LocalDate hireDate) {
+        if (hireDate == null) {
+            throw new IllegalArgumentException("Hire date cannot be null.");
+        }
         this.hireDate = hireDate;
     }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Employee that)) return false;
+        return empId == that.empId;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(empId);
+    }
+
+    @Override
     public String toString() {
-        return String.format("#%-4d %-12s %-12s %-28s %-12s ₹%-10.2f %-15s %s",
-                empId, firstName, lastName, email, phone, salary,
-                deptName != null ? deptName : ("dept#" + deptId), hireDate);
+        return String.format("#%-4d %-12s %-12s %-28s %-12s %12s  %-15s %s",
+                empId, firstName, lastName, email,
+                phone != null ? phone : "-",
+                salary != null ? salary.toPlainString() : "-",
+                deptName != null ? deptName : ("dept#" + deptId),
+                hireDate);
     }
 }

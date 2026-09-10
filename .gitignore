@@ -1,0 +1,18 @@
+# ---- Build output ----
+target/
+
+# ---- Real credentials: never commit ----
+# Copy db.properties.example to db.properties and put your real password there.
+src/main/resources/db.properties
+
+# ---- IDE files ----
+.idea/
+*.iml
+.vscode/
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+*.log

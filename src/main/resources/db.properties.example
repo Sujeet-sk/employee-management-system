@@ -1,0 +1,18 @@
+# ---------------------------------------------------------------------------
+# Database configuration for the Employee Management System.
+#
+# EDIT db.password TO MATCH YOUR LOCAL MySQL ROOT PASSWORD BEFORE RUNNING.
+# ---------------------------------------------------------------------------
+
+
+db.url=jdbc:mysql://localhost:3306/employee_management?useSSL=false&serverTimezone=UTC
+db.user=root
+db.password=your_password_here
+
+
+# HikariCP pool tuning  ---------------------------------------------------
+
+pool.maximumPoolSize=10
+pool.minimumIdle=2
+pool.connectionTimeoutMs=30000
+pool.poolName=ems-pool
