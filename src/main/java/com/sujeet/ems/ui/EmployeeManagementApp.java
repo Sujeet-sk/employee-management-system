@@ -29,7 +29,7 @@ public class EmployeeManagementApp {
     }
 
     public static void main(String[] args) {
-       
+
         EmployeeDAO employeeDAO = new EmployeeDAO();
         DepartmentDAO departmentDAO = new DepartmentDAO();
         EmployeeService service = new EmployeeService(employeeDAO, departmentDAO);
@@ -38,17 +38,17 @@ public class EmployeeManagementApp {
             ConsoleReader reader = new ConsoleReader(scanner);
             new EmployeeManagementApp(service, reader).run();
         } finally {
-            DataSourceProvider.shutdown(); 
+            DataSourceProvider.shutdown();
         }
     }
 
     public void run() {
         System.out.println("Connecting to the database...");
         try {
-            service.listDepartments(); 
-        } catch (DataAccessException e) {
+            service.listDepartments();
+        } catch (DataAccessException | IllegalStateException e) {
             System.out.println("Could not connect to the database: " + e.getMessage());
-            System.out.println("Check your settings in src/main/resources/db.properties.");
+            System.out.println("Check your settings in db.properties.");
             return;
         }
 
@@ -94,7 +94,6 @@ public class EmployeeManagementApp {
                 0. Exit""");
     }
 
-    //ACTIONS -----------------------------------------------------------------
     private void listAll() {
         List<Employee> employees = service.listAll();
         if (employees.isEmpty()) {

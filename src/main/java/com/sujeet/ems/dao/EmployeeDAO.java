@@ -44,6 +44,10 @@ public class EmployeeDAO {
             return emp;
 
         } catch (SQLIntegrityConstraintViolationException dup) {
+            if (dup.getErrorCode() != 1062) {
+                throw new DataAccessException(
+                        "Employee data violates a database constraint", dup);
+            }
             throw new DuplicateEmailException(
                     "An employee with email '" + emp.getEmail() + "' already exists.", dup);
         } catch (SQLException e) {
@@ -51,7 +55,6 @@ public class EmployeeDAO {
         }
     }
 
-    //READ -------------------------------------------------------------------
     public List<Employee> findAll() {
         String sql = SELECT_BASE + "ORDER BY e.emp_id";
         try (Connection conn = DataSourceProvider.getConnection();
@@ -103,7 +106,6 @@ public class EmployeeDAO {
         }
     }
 
-    //UPDATE ----------------------------------------------------------------- 
     public boolean update(Employee emp) {
         String sql = "UPDATE employee SET first_name=?, last_name=?, email=?, " +
                 "phone=?, salary=?, dept_id=?, hire_date=? WHERE emp_id=?";
@@ -116,6 +118,10 @@ public class EmployeeDAO {
             return ps.executeUpdate() == 1;
 
         } catch (SQLIntegrityConstraintViolationException dup) {
+            if (dup.getErrorCode() != 1062) {
+                throw new DataAccessException(
+                        "Employee data violates a database constraint", dup);
+            }
             throw new DuplicateEmailException(
                     "Another employee already uses email '" + emp.getEmail() + "'.", dup);
         } catch (SQLException e) {
@@ -123,7 +129,6 @@ public class EmployeeDAO {
         }
     }
 
-    //DELETE ----------------------------------------------------------------- 
     public boolean deleteById(int empId) {
         String sql = "DELETE FROM employee WHERE emp_id = ?";
         try (Connection conn = DataSourceProvider.getConnection();
@@ -136,43 +141,36 @@ public class EmployeeDAO {
         }
     }
 
-    //TRANSACTIONAL OP -------------------------------------------------------
-   
+
     public int reassignDepartment(int fromDeptId, int toDeptId) {
         String sql = "UPDATE employee SET dept_id = ? WHERE dept_id = ?";
-        Connection conn = null;
-        try {
-            conn = DataSourceProvider.getConnection();
-            conn.setAutoCommit(false);                
+
+        try (Connection conn = DataSourceProvider.getConnection()) {
+            conn.setAutoCommit(false);
 
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setInt(1, toDeptId);
                 ps.setInt(2, fromDeptId);
-                int moved = ps.executeUpdate();
 
-                conn.commit();                         
+                int moved = ps.executeUpdate();
+                conn.commit();
                 return moved;
-            } catch (SQLException inner) {
-                conn.rollback();                       
+            } catch (SQLException e) {
+                try {
+                    conn.rollback();
+                } catch (SQLException rollbackError) {
+                    e.addSuppressed(rollbackError);
+                }
+
                 throw new DataAccessException(
-                        "Reassignment rolled back; no rows were changed.", inner);
+                        "Department reassignment failed", e);
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Failed to start reassignment transaction", e);
-        } finally {
-            if (conn != null) {
-                try {
-                    conn.setAutoCommit(true);         
-                    conn.close();                      
-                } catch (SQLException ignored) {
-                    
-                }
-            }
+            throw new DataAccessException(
+                    "Department transaction failed", e);
         }
     }
 
-    //REPORT QUERY-----------------------------------------------------------
-   
     public List<DepartmentReport> departmentReport() {
         String sql =
                 "SELECT d.dept_id, d.dept_name, " +
@@ -207,7 +205,6 @@ public class EmployeeDAO {
         }
     }
 
-    //HELPERS ---------------------------------------------------------------
     private void bindInsertOrUpdate(PreparedStatement ps, Employee emp) throws SQLException {
         ps.setString(1, emp.getFirstName());
         ps.setString(2, emp.getLastName());

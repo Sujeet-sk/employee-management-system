@@ -18,7 +18,7 @@ public class Employee {
     private String phone;
     private BigDecimal salary;
     private int deptId;
-    private String deptName;  
+    private String deptName;
     private LocalDate hireDate;
 
     public Employee() {
@@ -71,7 +71,7 @@ public class Employee {
     }
 
     public void setEmail(String email) {
-        if (email == null || !EMAIL_PATTERN.matcher(email).matches()) {
+        if (email == null || !EMAIL_PATTERN.matcher(email.trim()).matches()) {
             throw new IllegalArgumentException("Invalid email format: " + email);
         }
         this.email = email.trim();
@@ -82,7 +82,7 @@ public class Employee {
     }
 
     public void setPhone(String phone) {
-        
+
         this.phone = (phone == null || phone.isBlank()) ? null : phone.trim();
     }
 

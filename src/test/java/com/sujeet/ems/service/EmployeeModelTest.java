@@ -13,15 +13,15 @@ import static org.junit.jupiter.api.Assertions.*;
 class EmployeeModelTest {
 
     private Employee validEmployee() {
-        return new Employee(0, "Sujeet", "Kumar", "sujeet@example.com",
-                "9876543210", new BigDecimal("50000.00"), 1, LocalDate.of(2026, 9, 16));
+        return new Employee(0, "Alex", "Morgan", "alex@example.com",
+                null, new BigDecimal("50000.00"), 1, LocalDate.of(2026, 9, 16));
     }
 
     @Test
     @DisplayName("a fully valid employee is constructed without error")
     void validEmployeeIsAccepted() {
         Employee e = validEmployee();
-        assertEquals("Sujeet", e.getFirstName());
+        assertEquals("Alex", e.getFirstName());
         assertEquals(new BigDecimal("50000.00"), e.getSalary());
     }
 

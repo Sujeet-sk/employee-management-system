@@ -16,3 +16,12 @@ Thumbs.db
 
 # ---- Logs ----
 *.log
+
+# External database configuration
+/db.properties
+.env
+.env.*
+!.env.example
+
+# Maven generated files
+/dependency-reduced-pom.xml

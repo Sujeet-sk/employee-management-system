@@ -59,7 +59,7 @@ public class ConsoleReader {
             System.out.print(prompt);
             String line = scanner.nextLine().trim();
             try {
-                return LocalDate.parse(line); 
+                return LocalDate.parse(line);
             } catch (DateTimeParseException e) {
                 System.out.println("  Please use the format yyyy-MM-dd, e.g. 2026-09-16");
             }

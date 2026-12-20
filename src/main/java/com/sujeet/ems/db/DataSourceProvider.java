@@ -6,6 +6,8 @@ import com.zaxxer.hikari.HikariDataSource;
 import javax.sql.DataSource;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Properties;
@@ -57,17 +59,14 @@ public final class DataSourceProvider {
 
     private static Properties loadProperties() {
         Properties props = new Properties();
-        try (InputStream in = DataSourceProvider.class
-                .getClassLoader()
-                .getResourceAsStream("db.properties")) {
+        Path configPath = Path.of(
+                System.getProperty("ems.config", "db.properties"));
 
-            if (in == null) {
-                throw new IllegalStateException(
-                        "db.properties not found on the classpath (expected in src/main/resources).");
-            }
+        try (InputStream in = Files.newInputStream(configPath)) {
             props.load(in);
         } catch (IOException e) {
-            throw new IllegalStateException("Failed to read db.properties", e);
+            throw new IllegalStateException(
+                    "Could not read database configuration: " + configPath, e);
         }
         return props;
     }

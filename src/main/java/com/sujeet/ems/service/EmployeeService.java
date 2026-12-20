@@ -20,8 +20,7 @@ public class EmployeeService {
         this.departmentDAO = departmentDAO;
     }
 
-    //CREATE / EDIT ----------------------------------------------------------- 
-    
+
     public Employee addEmployee(Employee employee) {
         requireExistingDepartment(employee.getDeptId());
         return employeeDAO.insert(employee);
@@ -36,7 +35,6 @@ public class EmployeeService {
         return employeeDAO.deleteById(empId);
     }
 
-    //READ -------------------------------------------------------------------- 
     public List<Employee> listAll() {
         return employeeDAO.findAll();
     }
@@ -54,13 +52,11 @@ public class EmployeeService {
         return departmentDAO.findAll();
     }
 
-    //REPORT ------------------------------------------------------------------ 
     public List<DepartmentReport> departmentReport() {
         return employeeDAO.departmentReport();
     }
 
-    //TRANSCATION --------------------------------------------------------------- 
-    
+
     public int reassignDepartment(int fromDeptId, int toDeptId) {
         requireExistingDepartment(fromDeptId);
         requireExistingDepartment(toDeptId);
@@ -70,7 +66,6 @@ public class EmployeeService {
         return employeeDAO.reassignDepartment(fromDeptId, toDeptId);
     }
 
-    //HELPER ---------------------------------------------------------------------
     private void requireExistingDepartment(int deptId) {
         if (departmentDAO.findById(deptId).isEmpty()) {
             throw new IllegalArgumentException("No department exists with id " + deptId);
